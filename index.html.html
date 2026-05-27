@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FXPLUG Your Plug To Financial Freedom</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+:root{
+  --gold:#B8962E;
+  --gold2:#D4AF50;
+  --gold3:#E8CC7A;
+  --black:#08080C;
+  --black2:#0D0D14;
+  --dark:#111119;
+  --dark2:#161620;
+  --card:#1A1A25;
+  --line:rgba(184,150,46,0.18);
+  --white:#F2F0EB;
+  --muted:#8A8A9A;
+  --green:#00C27A;
+  --red:#E0384A;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+button{cursor:pointer;font-family:'Syne',sans-serif;border:none;outline:none}
+
+/* ─── LOADER ─── */
+#ld{position:fixed;inset:0;z-index:9999;background:var(--black);display:flex;align-items:center;justify-content:center;transition:opacity .9s var(--ease),visibility .9s}
+#ld.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld-inner{text-align:center}
+.ld-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3.5rem,8vw,6.5rem);letter-spacing:.22em;color:var(--white);animation:ldIn 1s .2s var(--ease) both}
+.ld-logo span{color:var(--gold2)}
+.ld-line{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:.8rem auto 0;animation:ldLine 1.6s .5s var(--ease) forwards}
+.ld-sub{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-top:.9rem;animation:ldIn .8s 1s var(--ease) both}
+@keyframes ldIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes ldLine{from{width:0}to{width:180px}}
+
+/* ─── TICKER ─── */
+.ticker{position:fixed;top:0;left:0;right:0;z-index:900;height:28px;background:var(--gold);overflow:hidden;display:flex;align-items:center}
+.ticker-inner{display:flex;gap:0;white-space:nowrap;animation:tick 35s linear infinite}
+.t-item{display:flex;align-items:center;gap:6px;padding:0 28px;font-family:'Syne',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--black);border-right:1px solid rgba(0,0,0,.15)}
+.t-item .up{color:#004d20}.t-item .dn{color:#7a000d}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:28px;left:0;right:0;z-index:800;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:rgba(8,8,12,.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--line);transition:background .3s}
+.n-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.55rem;letter-spacing:.18em;color:var(--white)}
+.n-logo em{color:var(--gold2);font-style:normal}
+.n-links{display:flex;gap:2.2rem;list-style:none}
+.n-links a{font-family:'Syne',sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .25s;font-weight:500}
+.n-links a:hover,.n-links a.on{color:var(--white)}
+.n-links a.on{position:relative}
+.n-links a.on::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold2)}
+.n-btn{background:var(--gold);color:var(--black);padding:10px 26px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:all .25s;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.n-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.n-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.n-ham span{width:22px;height:1.5px;background:var(--white);transition:.3s}
+
+/* ─── PAGE SYSTEM ─── */
+.pg{display:none;padding-top:96px;min-height:100vh}
+.pg.on{display:block}
+
+/* ─── SHARED ─── */
+.wrap{max-width:1340px;margin:0 auto;padding:0 4%}
+.sec{padding:120px 0}
+.lbl{font-family:'Syne',sans-serif;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.lbl::before{content:'';width:24px;height:1px;background:var(--gold2)}
+.h1{font-family:'DM Serif Display',serif;font-size:clamp(3.2rem,7vw,6.5rem);line-height:.94;letter-spacing:-.01em;color:var(--white)}
+.h1 i{color:var(--gold2);font-style:italic}
+.h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4.5vw,3.8rem);line-height:.96;color:var(--white)}
+.h2 i{color:var(--gold2);font-style:italic}
+.body-t{font-size:1rem;color:var(--muted);line-height:1.75;font-weight:300}
+.rule{width:40px;height:1px;background:var(--gold2);margin:1.6rem 0}
+.btn-g{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--black);padding:14px 32px;font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:all .3s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.btn-g:hover{background:var(--gold2);box-shadow:0 0 40px rgba(184,150,46,.35);transform:translateY(-2px)}
+.btn-o{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(184,150,46,.4);color:var(--gold2);padding:14px 32px;font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:all .3s;background:transparent}
+.btn-o:hover{border-color:var(--gold2);background:rgba(184,150,46,.06)}
+.btn-w{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12);color:var(--white);padding:14px 32px;font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:all .3s}
+.btn-w:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+
+/* ─── HOME HERO ─── */
+.hero{min-height:100vh;position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:6% 5% 6% 4%;position:relative;z-index:2}
+.hero-right{position:relative;overflow:hidden}
+.hero-right img{width:100%;height:100%;object-fit:cover;filter:brightness(.75) saturate(1.1)}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--black) 0%,transparent 40%);z-index:1}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--black) 0%,transparent 40%);z-index:1}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:2.4rem}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(0,194,122,.7);animation:hblink 2s infinite}
+@keyframes hblink{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-dot-lbl{font-family:'Syne',sans-serif;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(3rem,5.5vw,5.8rem);line-height:.9;letter-spacing:-.01em;animation:fadeUp .9s .1s var(--ease) both}
+.hero h1 .gold{color:var(--gold2)}
+.hero-tagline{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(1rem,1.8vw,1.4rem);color:var(--muted);margin:1.4rem 0 2.6rem;animation:fadeUp .9s .25s var(--ease) both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .9s .4s var(--ease) both}
+.hero-numbers{display:flex;gap:2.5rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--line);animation:fadeUp .9s .55s var(--ease) both}
+.hn-item{}
+.hn-num{font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--white);line-height:1}
+.hn-lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+/* floating chart */
+.hero-chart-wrap{position:absolute;bottom:8%;left:4%;z-index:3;width:min(380px,88%);background:rgba(13,13,20,.92);border:1px solid var(--line);backdrop-filter:blur(20px);padding:1.4rem;animation:hFloat 5s ease-in-out infinite}
+@keyframes hFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.hc-pair{font-family:'Syne',sans-serif;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.hc-price{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--white)}
+.hc-chg{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:600;color:var(--green);background:rgba(0,194,122,.1);border:1px solid rgba(0,194,122,.25);padding:3px 10px}
+.hc-canvas{width:100%;height:80px;display:block}
+.hc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:1rem}
+.hc-cell{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px;text-align:center}
+.hc-cell-lbl{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.hc-cell-val{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700}
+.buy-c{color:var(--green)}.sell-c{color:var(--red)}.spread-c{color:var(--gold2)}
+
+/* scroll hint */
+.scroll-hint{position:absolute;bottom:40px;right:5%;z-index:3;display:flex;align-items:center;gap:10px;opacity:.5}
+.scroll-line{width:50px;height:1px;background:var(--gold2)}
+.scroll-lbl{font-family:'Syne',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--white)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ─── STATS BAR ─── */
+.stats-bar{background:var(--gold);display:grid;grid-template-columns:repeat(4,1fr)}
+.sb-item{padding:36px 28px;border-right:1px solid rgba(0,0,0,.12);text-align:center;position:relative;overflow:hidden;transition:background .3s}
+.sb-item:hover{background:var(--gold2)}
+.sb-num{font-family:'DM Serif Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);color:var(--black);line-height:1}
+.sb-lbl{font-family:'Syne',sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(0,0,0,.6);margin-top:.3rem}
+
+/* ─── WHY SECTION ─── */
+.why-bg{background:var(--black2)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-top:3.5rem}
+.wc{padding:2.8rem 2.5rem;border:1px solid var(--line);position:relative;overflow:hidden;transition:background .4s}
+.wc:hover{background:var(--dark)}
+.wc::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--gold2);transition:height .45s var(--ease)}
+.wc:hover::before{height:100%}
+.wc-num{font-family:'DM Serif Display',serif;font-size:3.5rem;color:rgba(184,150,46,.12);line-height:1;margin-bottom:1rem;transition:color .3s}
+.wc:hover .wc-num{color:rgba(184,150,46,.2)}
+.wc-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--white);margin-bottom:.75rem}
+.wc-body{font-size:.88rem;color:var(--muted);line-height:1.7}
+
+/* ─── SERVICES ─── */
+.svc-bg{background:var(--dark)}
+.svc-hero-img{width:100%;height:480px;object-fit:cover;position:relative;overflow:hidden;margin-bottom:5rem}
+.svc-hero-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.4)}
+.svc-hero-img-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:3rem 4%}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.sc{background:var(--dark);padding:2.5rem;transition:background .3s;position:relative;cursor:pointer}
+.sc:hover{background:var(--dark2)}
+.sc-tag{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.2rem}
+.sc-title{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:.7rem}
+.sc-body{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.sc-price{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--gold2)}
+.sc-price span{font-size:.7rem;font-weight:400;color:var(--muted);margin-left:4px}
+.sc-arrow{position:absolute;bottom:2.5rem;right:2.5rem;width:36px;height:36px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.sc:hover .sc-arrow{background:var(--gold2);border-color:var(--gold2)}
+.sc-arrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:stroke .3s}
+.sc:hover .sc-arrow svg{stroke:var(--black)}
+
+/* ─── PHOTO SPLIT ─── */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.split-img{position:relative;overflow:hidden}
+.split-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.split:hover .split-img img{transform:scale(1.04)}
+.split-content{display:flex;flex-direction:column;justify-content:center;padding:5% 5%}
+
+/* ─── TESTIMONIALS ─── */
+.testi-bg{
+  background:var(--black2);
+  position:relative;overflow:hidden
+}
+.testi-bg::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1920&q=60') center/cover;opacity:.06}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:3.5rem}
+.tc{background:var(--black2);padding:2.5rem;transition:background .3s}
+.tc:hover{background:var(--dark)}
+.tc-stars{display:flex;gap:3px;margin-bottom:1.4rem}
+.tc-star{width:12px;height:12px;background:var(--gold2);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.tc-text{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.08rem;color:var(--white);line-height:1.65;margin-bottom:2rem}
+.tc-author{display:flex;align-items:center;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.tc-av{width:48px;height:48px;border-radius:50%;overflow:hidden;border:1px solid var(--line);flex-shrink:0}
+.tc-av img{width:100%;height:100%;object-fit:cover}
+.tc-name{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--white);margin-bottom:.2rem}
+.tc-role{font-size:.72rem;color:var(--muted)}
+
+/* ─── COMMUNITY ─── */
+.comm-bg{
+  position:relative;overflow:hidden;
+  background:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1920&q=80') center/cover fixed;
+}
+.comm-bg::before{content:'';position:absolute;inset:0;background:rgba(8,8,12,.88)}
+.comm-inner{position:relative;z-index:1;text-align:center;padding:100px 4%}
+
+/* ─── ABOUT HERO ─── */
+.about-hero{min-height:70vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.about-hero-bg{position:absolute;inset:0}
+.about-hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.3) saturate(1.2)}
+.about-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--black) 35%,transparent)}
+.about-hero-content{position:relative;z-index:1;padding:0 4%;max-width:780px}
+
+/* ─── CEO ─── */
+.ceo-grid{display:grid;grid-template-columns:5fr 7fr;gap:0;align-items:stretch;min-height:600px;margin-top:4rem}
+.ceo-img{position:relative;overflow:hidden}
+.ceo-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.85) contrast(1.05)}
+.ceo-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,var(--dark) 0%,transparent)}
+.ceo-badge{position:absolute;bottom:0;left:0;right:0;padding:2rem;z-index:2}
+.ceo-badge-name{font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--white)}
+.ceo-badge-role{font-family:'Syne',sans-serif;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold2);margin-top:.25rem}
+.ceo-text{background:var(--dark);padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center}
+
+/* ─── MISSION/VISION ─── */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:2.5rem}
+.mv-c{background:var(--dark2);padding:3rem}
+.mv-icon{width:44px;height:44px;background:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.mv-icon svg{width:20px;height:20px;fill:var(--black)}
+.mv-title{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--white);margin-bottom:.75rem}
+.mv-body{font-size:.88rem;color:var(--muted);line-height:1.75}
+
+/* ─── TRUST ─── */
+.trust-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.trust-pill{border:1px solid var(--line);padding:8px 18px;font-family:'Syne',sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:0;align-items:stretch}
+.contact-left{background:var(--dark);padding:5rem 3.5rem;position:relative;overflow:hidden}
+.contact-left::before{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:var(--line)}
+.contact-right{padding:5rem 3.5rem;background:var(--black2)}
+.ci{margin-bottom:2.2rem;padding-bottom:2.2rem;border-bottom:1px solid var(--line)}
+.ci:last-of-type{border-bottom:none;margin-bottom:0}
+.ci-lbl{font-family:'Syne',sans-serif;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:.5rem}
+.ci-val{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--white);line-height:1.4}
+.ci-val a:hover{color:var(--gold2)}
+.form-group{margin-bottom:1.5rem}
+.form-lbl{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem}
+.form-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:13px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:.9rem;transition:border .25s;outline:none}
+.form-input:focus{border-color:rgba(184,150,46,.5);background:rgba(184,150,46,.03)}
+.form-input::placeholder{color:var(--muted)}
+textarea.form-input{resize:vertical;min-height:130px}
+select.form-input option{background:var(--dark);color:var(--white)}
+.social-row{display:flex;gap:.75rem;margin-top:2.5rem}
+.soc-ic{width:40px;height:40px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .25s;cursor:pointer}
+.soc-ic:hover{border-color:var(--gold2);background:rgba(184,150,46,.08)}
+.soc-ic svg{width:16px;height:16px;fill:var(--muted);transition:fill .25s}
+.soc-ic:hover svg{fill:var(--gold2)}
+.map-wrap{height:380px;position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.map-wrap iframe{width:100%;height:100%;border:0;filter:invert(92%) hue-rotate(180deg) saturate(.4) brightness(.9)}
+.map-pin-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none;text-align:center;z-index:2}
+.map-pin-icon{width:40px;margin:0 auto;animation:pinbounce 2s ease-in-out infinite}
+@keyframes pinbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.map-pin-icon svg{width:40px;height:40px}
+.map-label{background:var(--gold);color:var(--black);font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;margin-top:.5rem;white-space:nowrap;box-shadow:0 4px 20px rgba(184,150,46,.5)}
+
+/* ─── SHOP ─── */
+.shop-hero-wrap{min-height:45vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.shop-hero-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.25)}
+.shop-hero-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--black) 0%,transparent 60%)}
+.shop-hero-content{position:relative;z-index:1;padding:3rem 4% 4rem}
+.shop-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:3rem}
+.stab{padding:14px 28px;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .25s}
+.stab.on,.stab:hover{color:var(--gold2);border-bottom-color:var(--gold2)}
+.spanel{display:none}.spanel.on{display:block}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.shop-c{background:var(--dark);transition:background .3s;position:relative;overflow:hidden}
+.shop-c:hover{background:var(--dark2)}
+.shop-c-img{height:280px;overflow:hidden;position:relative}
+.shop-c-img img{width:100%;height:100%;object-fit:cover;transition:transform .65s var(--ease)}
+.shop-c:hover .shop-c-img img{transform:scale(1.06)}
+.shop-c-badge{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--black);font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px}
+.shop-c-badge.nb{background:var(--green);color:var(--white)}
+.win-rate{position:absolute;top:1rem;right:1rem;border:1px solid rgba(0,194,122,.5);background:rgba(0,194,122,.08);color:var(--green);font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.12em;padding:4px 10px}
+.shop-c-info{padding:1.8rem}
+.shop-c-title{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--white);margin-bottom:.5rem}
+.shop-c-desc{font-size:.82rem;color:var(--muted);line-height:1.65;margin-bottom:1.4rem}
+.shop-c-foot{display:flex;align-items:center;justify-content:space-between;padding-top:1.4rem;border-top:1px solid var(--line)}
+.shop-c-price{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--white)}
+.shop-c-price sub{font-family:'Syne',sans-serif;font-size:.7rem;color:var(--muted);vertical-align:middle;margin-left:3px}
+.btn-buy-sm{background:var(--gold);color:var(--black);padding:10px 22px;font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:all .25s;border:none;cursor:pointer;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.btn-buy-sm:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ─── PAYMENT MODAL ─── */
+.modal-bg{position:fixed;inset:0;z-index:9000;background:rgba(8,8,12,.97);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:1.5rem}
+.modal-bg.on{display:flex}
+.modal{background:var(--dark);border:1px solid var(--line);width:min(500px,96vw);max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .35s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(16px)}to{opacity:1;transform:none}}
+.modal-head{padding:2rem 2rem 0}
+.modal-close{position:absolute;top:1.25rem;right:1.25rem;width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--muted);font-size:.9rem;font-family:'Syne',sans-serif}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+.modal-title{font-family:'DM Serif Display',serif;font-size:1.7rem;color:var(--white)}
+.modal-product{font-family:'DM Serif Display',serif;font-style:italic;color:var(--gold2);font-size:1rem;margin-top:.3rem}
+.modal-body{padding:1.5rem 2rem 2rem}
+.pay-lbl{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:block}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem}
+.pay-c{border:1px solid var(--line);padding:1.4rem;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:.6rem;background:var(--dark2)}
+.pay-c:hover{border-color:var(--gold2);background:rgba(184,150,46,.05);transform:translateY(-2px)}
+.pay-c-note{font-family:'Syne',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:center}
+.modal-footer{font-size:.78rem;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:1.25rem;font-family:'Inter',sans-serif}
+.modal-footer strong{color:var(--gold2)}
+
+/* Payment brand SVGs styled inline */
+.pay-logo-svg{height:28px;display:flex;align-items:center;justify-content:center}
+
+/* ─── FAQ ─── */
+.faq-bg{background:var(--dark)}
+.faq-list{max-width:820px;margin:3rem auto 0}
+.fq{border-bottom:1px solid var(--line)}
+.fq-q{width:100%;background:none;border:none;text-align:left;padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Syne',sans-serif;font-size:.95rem;font-weight:600;color:var(--white);letter-spacing:.04em;transition:color .25s}
+.fq-q:hover{color:var(--gold2)}
+.fq-icon{width:28px;height:28px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
+.fq.open .fq-icon{background:var(--gold2);border-color:var(--gold2)}
+.fq-icon svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .35s}
+.fq.open .fq-icon svg{transform:rotate(180deg);stroke:var(--black)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.fq-a-in{padding-bottom:1.5rem;font-size:.88rem;color:var(--muted);line-height:1.75}
+
+/* ─── WHATSAPP FLOAT ─── */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:8000;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;box-shadow:0 4px 24px rgba(37,211,102,.4);cursor:pointer;transition:all .3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(37,211,102,.6)}
+.wa-float svg{width:26px;height:26px;fill:white}
+
+/* ─── FOOTER ─── */
+footer{background:var(--black);border-top:1px solid var(--line);padding:72px 4% 36px}
+.ft-grid{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.ft-brand-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;letter-spacing:.18em;color:var(--white);margin-bottom:1rem}
+.ft-brand-logo em{color:var(--gold2);font-style:normal}
+.ft-brand-desc{font-size:.85rem;color:var(--muted);line-height:1.75;max-width:290px}
+.ft-col-title{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.2rem}
+.ft-col ul{list-style:none}
+.ft-col ul li{margin-bottom:.6rem}
+.ft-col ul li a{font-size:.85rem;color:var(--muted);transition:color .25s}
+.ft-col ul li a:hover{color:var(--white)}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.ft-copy{font-size:.78rem;color:var(--muted)}
+.ft-copy em{color:var(--gold2);font-style:normal}
+.ft-legal{font-size:.72rem;color:rgba(138,138,154,.5)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .ceo-grid{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .shop-grid{grid-template-columns:1fr 1fr}
+  .tg{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .mv-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .n-links,.n-btn{display:none}
+  .n-ham{display:flex}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .shop-grid{grid-template-columns:1fr}
+  .tg{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .split-img{height:380px}
+  .ceo-grid{grid-template-columns:1fr}
+  .hero-numbers{flex-wrap:wrap;gap:1.5rem}
+  .ft-grid{grid-template-columns:1fr}
+  .pay-grid{grid-template-columns:1fr 1fr}
+  .hero-chart-wrap{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="ld">
+  <div class="ld-inner">
+    <div class="ld-logo">FX<em>PLUG</em></div>
+    <div class="ld-line"></div>
+    <div class="ld-sub">Your Plug To Financial Freedom</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-inner" id="ticker"></div></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="n-logo">FX<em>PLUG</em></div>
+  <ul class="n-links">
+    <li><a href="#" onclick="goPage('home')" id="nl-home" class="on">Home</a></li>
+    <li><a href="#" onclick="goPage('about')" id="nl-about">About</a></li>
+    <li><a href="#" onclick="goPage('shop')" id="nl-shop">Shop</a></li>
+    <li><a href="#" onclick="goPage('contact')" id="nl-contact">Contact</a></li>
+  </ul>
+  <button class="n-btn" onclick="goPage('shop')">Get Started</button>
+  <div class="n-ham" onclick="goPage('shop')"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/26659551512?text=Hello%20FXPLUG%2C%20I%20would%20like%20to%20get%20in%20touch." target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.528 5.845L0 24l6.335-1.509A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.575-.497-5.063-1.363l-.362-.215-3.762.896.924-3.668-.236-.377A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-bg" id="modal" onclick="modalOutside(event)">
+  <div class="modal">
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <div class="modal-head">
+      <div class="modal-title">Complete Your Order</div>
+      <div class="modal-product" id="modal-prod"></div>
+    </div>
+    <div class="modal-body">
+      <span class="pay-lbl">Select Payment Method</span>
+      <div class="pay-grid">
+
+        <!-- M-PESA -->
+        <div class="pay-c" onclick="payMpesa()">
+          <div class="pay-logo-svg">
+            <svg viewBox="0 0 120 36" width="100" height="30">
+              <rect width="120" height="36" rx="4" fill="#E30613"/>
+              <text x="10" y="26" font-family="Arial Black,sans-serif" font-size="20" font-weight="900" fill="white">M-PESA</text>
+            </svg>
+          </div>
+          <div class="pay-c-note">Dial *200# instantly</div>
+        </div>
+
+        <!-- CAPITEC -->
+        <div class="pay-c" onclick="payBankWA('Capitec Bank')">
+          <div class="pay-logo-svg">
+            <svg viewBox="0 0 120 36" width="100" height="30">
+              <rect width="120" height="36" rx="4" fill="#003366"/>
+              <text x="8" y="26" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="white">capitec</text>
+              <rect x="90" y="8" width="20" height="20" rx="2" fill="#E30613"/>
+            </svg>
+          </div>
+          <div class="pay-c-note">Receive banking details</div>
+        </div>
+
+        <!-- STANDARD BANK -->
+        <div class="pay-c" onclick="payBankWA('Standard Bank')">
+          <div class="pay-logo-svg">
+            <svg viewBox="0 0 120 36" width="100" height="30">
+              <rect width="120" height="36" rx="4" fill="#1C4DA1"/>
+              <text x="8" y="14" font-family="Arial,sans-serif" font-size="10" font-weight="600" fill="white">STANDARD</text>
+              <text x="8" y="28" font-family="Arial,sans-serif" font-size="10" font-weight="600" fill="white">BANK</text>
+              <rect x="94" y="6" width="18" height="24" rx="2" fill="#00AAFF" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="pay-c-note">Receive banking details</div>
+        </div>
+
+        <!-- FNB -->
+        <div class="pay-c" onclick="payBankWA('FNB')">
+          <div class="pay-logo-svg">
+            <svg viewBox="0 0 120 36" width="100" height="30">
+              <rect width="120" height="36" rx="4" fill="#E8791A"/>
+              <text x="10" y="27" font-family="Arial Black,sans-serif" font-size="22" font-weight="900" fill="white">FNB</text>
+              <text x="60" y="22" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,.7)">First National Bank</text>
+            </svg>
+          </div>
+          <div class="pay-c-note">Receive banking details</div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        After payment, send proof to WhatsApp: <strong>+266 59551512</strong><br>Access delivered within 24 hours.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     HOME
+════════════════════════════════════════════════ -->
+<div class="pg on" id="pg-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-dot"></div>
+        <span class="hero-dot-lbl">Live Markets  Signals Active</span>
+      </div>
+      <h1 class="h1">WELCOME<br>TO <span class="gold">FXPLUG</span></h1>
+      <p class="hero-tagline">Your Plug To Financial Freedom</p>
+      <div class="hero-actions">
+        <button class="btn-g" onclick="goPage('shop')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Get Started
+        </button>
+        <button class="btn-o" onclick="joinComm()">Join Community</button>
+        <button class="btn-w" onclick="goPage('shop')">Shop Now</button>
+      </div>
+      <div class="hero-numbers">
+        <div class="hn-item">
+          <div class="hn-num" data-target="97" data-suffix="%">0%</div>
+          <div class="hn-lbl">Win Rate</div>
+        </div>
+        <div class="hn-item">
+          <div class="hn-num" data-target="1000" data-suffix="+">0+</div>
+          <div class="hn-lbl">Members</div>
+        </div>
+        <div class="hn-item">
+          <div class="hn-num" data-target="500" data-suffix="+">0+</div>
+          <div class="hn-lbl">Traders Trained</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="logo.jpeg" alt="Professional trader"/>
+    </div>
+    <!-- floating chart card -->
+    <div class="hero-chart-wrap">
+      <div class="hc-top">
+        <div>
+          <div class="hc-pair">EUR / USD</div>
+          <div class="hc-price" id="hc-price">1.08742</div>
+        </div>
+        <div class="hc-chg" id="hc-chg">▲ +0.21%</div>
+      </div>
+      <canvas class="hc-canvas" id="hcChart" width="340" height="80"></canvas>
+      <div class="hc-row">
+        <div class="hc-cell"><div class="hc-cell-lbl">Buy</div><div class="hc-cell-val buy-c" id="hc-buy">1.08754</div></div>
+        <div class="hc-cell"><div class="hc-cell-lbl">Sell</div><div class="hc-cell-val sell-c" id="hc-sell">1.08730</div></div>
+        <div class="hc-cell"><div class="hc-cell-lbl">Spread</div><div class="hc-cell-val spread-c">2.4</div></div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <div class="scroll-lbl">Scroll</div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="sb-item"><div class="sb-num" data-target="97" data-suffix="%">0%</div><div class="sb-lbl">Win Rate</div></div>
+    <div class="sb-item"><div class="sb-num" data-target="1000" data-suffix="+">0+</div><div class="sb-lbl">Community Members</div></div>
+    <div class="sb-item"><div class="sb-num">24/7</div><div class="sb-lbl">Support Available</div></div>
+    <div class="sb-item"><div class="sb-num" data-target="500" data-suffix="+">0+</div><div class="sb-lbl">Traders Trained</div></div>
+  </div>
+
+  <!-- WHY CHOOSE -->
+  <section class="sec why-bg">
+    <div class="wrap">
+      <div class="lbl">Our Advantage</div>
+      <h2 class="h2">Why Choose<br><i>FXPLUG</i></h2>
+      <div class="rule"></div>
+      <div class="why-grid">
+        <div class="wc"><div class="wc-num">01</div><div class="wc-title">97% Signal Accuracy</div><p class="wc-body">Our signals are built on institutional order-flow analysis, price action, and multi-timeframe confirmation — not guesswork. Every signal is tracked and documented publicly.</p></div>
+        <div class="wc"><div class="wc-num">02</div><div class="wc-title">Automated Trading Robots</div><p class="wc-body">Our expert advisors run 24 hours a day, 5 days a week on MT4/MT5 — executing trades while you focus on your life. Fully configured, backtested and supported.</p></div>
+        <div class="wc"><div class="wc-num">03</div><div class="wc-title">Personal Mentorship by MGEE</div><p class="wc-body">MGEE provides direct one-on-one coaching. From your first chart to your first profitable month — he is with you every step of the journey.</p></div>
+        <div class="wc"><div class="wc-num">04</div><div class="wc-title">African-Owned & Community-Led</div><p class="wc-body">Founded in Maseru, Lesotho. Built to serve African traders. Our 1000+ member community is one of the most active and supportive trading groups on the continent.</p></div>
+        <div class="wc"><div class="wc-num">05</div><div class="wc-title">Education That Creates Independence</div><p class="wc-body">We don't want you dependent on us forever. Our education curriculum is designed to make you a confident, self-sufficient trader who understands the markets deeply.</p></div>
+        <div class="wc"><div class="wc-num">06</div><div class="wc-title">Forex Fashion & Lifestyle</div><p class="wc-body">FXPLUG is a movement. Wear the brand, live the lifestyle, and represent financial freedom wherever you go — with our exclusive streetwear and trader fashion range.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec svc-bg" style="padding-top:0">
+    <div style="height:420px;position:relative;overflow:hidden;margin-bottom:80px">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&q=80" style="width:100%;height:100%;object-fit:cover;filter:brightness(.28)"/>
+      <div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:4rem 4%">
+        <div>
+          <div class="lbl" style="margin-bottom:.75rem">Complete Offering</div>
+          <h2 class="h2" style="font-size:clamp(2.4rem,5vw,4.5rem)">Our <i>Services</i></h2>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="svc-grid">
+        <div class="sc" onclick="goPage('shop')"><div class="sc-tag">Trading Signals</div><div class="sc-title">Daily Forex Signals</div><p class="sc-body">Accurate signals with entry, stop-loss, and take-profit levels delivered to your WhatsApp every morning. 97% win rate — documented.</p><div class="sc-price">R150 <span>Lifetime</span></div><div class="sc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="sc" onclick="goPage('shop')"><div class="sc-tag">Automation</div><div class="sc-title">PC Trading Robots</div><p class="sc-body">Custom expert advisors that trade automatically 24/5 on MT4/MT5. Fully backtested, configured, and supported by our team.</p><div class="sc-price">R600 <span>Lifetime</span></div><div class="sc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="sc" onclick="goPage('shop')"><div class="sc-tag">Coaching</div><div class="sc-title">1-on-1 Mentorship</div><p class="sc-body">Direct coaching from MGEE. Weekly sessions covering market analysis, psychology, live trading, and building a profitable routine.</p><div class="sc-price">R450 <span>per month</span></div><div class="sc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="sc" onclick="goPage('shop')"><div class="sc-tag">Strategy</div><div class="sc-title">Strategy Packages</div><p class="sc-body">From basic price action to advanced Smart Money Concepts. Choose the tier that matches your experience and trading goals.</p><div class="sc-price">R500 – R1500</div><div class="sc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="sc" onclick="goPage('shop')"><div class="sc-tag">Education</div><div class="sc-title">Forex Education</div><p class="sc-body">A full trading curriculum from beginner to advanced. Video lessons, PDF guides, live Q&As, and real market examples.</p><div class="sc-price">Included in Packages</div><div class="sc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="sc" onclick="goPage('shop')"><div class="sc-tag">Fashion</div><div class="sc-title">Forex Clothing</div><p class="sc-body">Exclusive FXPLUG streetwear — oversized tees, hoodies, caps, and luxury trader outfits. Represent the movement in style.</p><div class="sc-price">R150 – R550</div><div class="sc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT: PHOTO + TEXT -->
+  <div class="split">
+    <div class="split-img">
+      <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=900&q=80" alt="Traders at work"/>
+    </div>
+    <div class="split-content" style="background:var(--dark)">
+      <div class="wrap">
+        <div class="lbl">Live Community</div>
+        <h2 class="h2">Join 1000+<br><i>Active Traders</i></h2>
+        <div class="rule"></div>
+        <p class="body-t">Our WhatsApp community is alive 24 hours a day. Live signal alerts, daily market breakdowns, educational content, trader wins, and motivational support — all inside one community built on results and respect.</p>
+        <div style="display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap">
+          <button class="btn-g" onclick="joinComm()">Join Community Free</button>
+          <button class="btn-o" onclick="goPage('about')">About FXPLUG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="sec testi-bg">
+    <div class="wrap" style="position:relative;z-index:1">
+      <div class="lbl">Verified Results</div>
+      <h2 class="h2">What Our<br><i>Traders Say</i></h2>
+      <div class="rule"></div>
+      <div class="tg">
+        <div class="tc">
+          <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+          <div class="tc-text">"FXPLUG changed the trajectory of my financial life. The signals hit consistently, the mentorship is real, and MGEE genuinely cares. I went from losing trades to being profitable within 60 days."</div>
+          <div class="tc-author"><div class="tc-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Trader"/></div><div><div class="tc-name">Thabo Molefe</div><div class="tc-role">Full-Time Trader · Maseru</div></div></div>
+        </div>
+        <div class="tc">
+          <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+          <div class="tc-text">"The trading robot earned back its cost in the first week. I run it on a small account alongside my job and it generates consistent returns. FXPLUG is the most legitimate forex service I have come across."</div>
+          <div class="tc-author"><div class="tc-av"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Trader"/></div><div><div class="tc-name">Lineo Khati</div><div class="tc-role">Investor · Johannesburg</div></div></div>
+        </div>
+        <div class="tc">
+          <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+          <div class="tc-text">"Three months ago I knew nothing about forex. MGEE's strategy packages and mentorship gave me a structured education I could not find anywhere else. I am now consistently in profit every week."</div>
+          <div class="tc-author"><div class="tc-av"><img src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=100&q=80" alt="Trader"/></div><div><div class="tc-name">Nkosi Dlamini</div><div class="tc-role">Swing Trader · Harare</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY CTA -->
+  <div class="comm-bg">
+    <div class="comm-inner">
+      <div class="lbl" style="justify-content:center;margin-bottom:1rem">Free Access</div>
+      <h2 class="h2" style="text-align:center;margin-bottom:1rem">Ready To Join the<br><i>FXPLUG Movement?</i></h2>
+      <div class="rule" style="margin:1.5rem auto"></div>
+      <p class="body-t" style="max-width:520px;margin:0 auto 2.5rem;text-align:center">No cost to join the community. Get free market insights, daily analysis, and connect with traders across Africa. One message is all it takes.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn-g" onclick="joinComm()">Join WhatsApp Community</button>
+        <button class="btn-w" onclick="goPage('shop')">View Packages</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="sec faq-bg">
+    <div class="wrap">
+      <div class="lbl">Common Questions</div>
+      <h2 class="h2" style="text-align:center">Frequently<br><i>Asked Questions</i></h2>
+      <div class="faq-list">
+        <div class="fq"><button class="fq-q" onclick="toggleFaq(this)">Do I need prior experience to start?<span class="fq-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="fq-a"><div class="fq-a-in">No experience is required. Our mentorship and education packages start from the absolute basics and guide you step by step. Our robots also work without any trading knowledge.</div></div></div>
+        <div class="fq"><button class="fq-q" onclick="toggleFaq(this)">How do payments work?<span class="fq-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="fq-a"><div class="fq-a-in">We accept M-PESA (*200#), Capitec, Standard Bank, and FNB. After payment, send proof via WhatsApp to +266 59551512. Access is granted within 24 hours.</div></div></div>
+        <div class="fq"><button class="fq-q" onclick="toggleFaq(this)">What is the 97% win rate based on?<span class="fq-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="fq-a"><div class="fq-a-in">Our win rate is calculated from 12+ months of tracked signals published in our community. We document every trade — entries, exits, and outcomes — for full transparency.</div></div></div>
+        <div class="fq"><button class="fq-q" onclick="toggleFaq(this)">Which brokers are the robots compatible with?<span class="fq-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="fq-a"><div class="fq-a-in">Our EAs are built for MT4 and MT5, compatible with 95%+ of global forex brokers. We provide setup assistance and broker recommendations to get you running quickly.</div></div></div>
+        <div class="fq"><button class="fq-q" onclick="toggleFaq(this)">How long does clothing delivery take?<span class="fq-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="fq-a"><div class="fq-a-in">Within Lesotho: 3–7 business days. South Africa: 5–10 business days. All orders are tracked and confirmed via WhatsApp after purchase.</div></div></div>
+        <div class="fq"><button class="fq-q" onclick="toggleFaq(this)">Can I cancel my mentorship at any time?<span class="fq-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="fq-a"><div class="fq-a-in">Yes — mentorship is month-to-month with no lock-in. Simply notify us before your next billing cycle via WhatsApp. No penalties, no hidden fees.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════ -->
+<div class="pg" id="pg-about">
+
+  <div class="about-hero">
+    <div class="about-hero-bg">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80" alt="Luxury office"/>
+    </div>
+    <div class="about-hero-content">
+      <div class="lbl">Our Story</div>
+      <h1 class="h1">About<br><i>FXPLUG</i></h1>
+      <div class="rule"></div>
+      <p class="body-t" style="max-width:480px">Founded in Maseru, Lesotho. Built to represent African excellence on the global financial stage.</p>
+    </div>
+  </div>
+
+  <!-- CEO -->
+  <section class="sec" style="background:var(--dark);padding-bottom:0">
+    <div class="wrap" style="padding-bottom:0">
+      <div class="lbl">Meet The Founder</div>
+      <h2 class="h2">The Man Behind<br><i>FXPLUG</i></h2>
+    </div>
+    <div class="ceo-grid" style="margin-top:3rem">
+      <div class="ceo-img">
+        <img src="ceo.jpeg" alt="MGEE — Founder FXPLUG"/>
+        <div class="ceo-badge">
+          <div class="ceo-badge-name">MGEE</div>
+          <div class="ceo-badge-role">Founder & CEO · FXPLUG</div>
+        </div>
+      </div>
+      <div class="ceo-text">
+        <div class="lbl">Leadership</div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--white);margin-bottom:.5rem">MGEE</h3>
+        <p style="font-family:'Syne',sans-serif;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.8rem">Founder & Chief Executive Officer</p>
+        <p class="body-t" style="margin-bottom:1.2rem">FXPLUG was developed and founded by <strong style="color:var(--white)">MGEE</strong> — a visionary Basotho entrepreneur driven by a simple but powerful mission: to give every African the tools to achieve true financial freedom through forex trading.</p>
+        <p class="body-t" style="margin-bottom:1.2rem">With years of hands-on experience in the forex markets — spanning technical analysis, price action, institutional strategies, and automated trading systems — MGEE has personally guided over 500 traders from beginner to profitable.</p>
+        <p class="body-t" style="margin-bottom:2rem">Rooted in the proud culture of Lesotho and inspired by the strength of the Basotho people, MGEE built FXPLUG not just as a service — but as a movement. A community of discipline, growth, and financial independence.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <button class="btn-g" onclick="goPage('contact')">Contact MGEE</button>
+          <button class="btn-o" onclick="joinComm()">Join Community</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION VISION -->
+  <section class="sec" style="background:var(--black2)">
+    <div class="wrap">
+      <div class="lbl">Our Purpose</div>
+      <h2 class="h2">Mission &<br><i>Vision</i></h2>
+      <div class="mv-grid">
+        <div class="mv-c">
+          <div class="mv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div class="mv-title">Our Mission</div>
+          <p class="mv-body">To empower every African trader with the tools, knowledge, community, and confidence to achieve financial freedom through forex — regardless of background or starting capital.</p>
+        </div>
+        <div class="mv-c">
+          <div class="mv-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="mv-title">Our Vision</div>
+          <p class="mv-body">To become Africa's most trusted forex brand — producing successful traders, inspiring financial literacy, and representing African excellence on the global financial stage.</p>
+        </div>
+      </div>
+      <div class="trust-row">
+        <div class="trust-pill">97% Signal Accuracy</div>
+        <div class="trust-pill">500+ Trained Traders</div>
+        <div class="trust-pill">1000+ Community Members</div>
+        <div class="trust-pill">24/7 Support</div>
+        <div class="trust-pill">Founded in Lesotho</div>
+        <div class="trust-pill">100% African-Owned</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec svc-bg">
+    <div class="wrap">
+      <div class="lbl">Full Offering</div>
+      <h2 class="h2">All Our<br><i>Services</i></h2>
+      <div class="rule"></div>
+      <div class="svc-grid" style="margin-top:2.5rem">
+        <div class="sc"><div class="sc-tag">Signals</div><div class="sc-title">Daily Forex Signals</div><p class="sc-body">High-accuracy signals with analysis, entry, SL, TP — delivered to WhatsApp every day.</p><div class="sc-price">R150 <span>Lifetime</span></div></div>
+        <div class="sc"><div class="sc-tag">Mentorship</div><div class="sc-title">1-on-1 Coaching</div><p class="sc-body">Weekly private sessions with MGEE. Market analysis, live trading, and mindset coaching.</p><div class="sc-price">R450 <span>/month</span></div></div>
+        <div class="sc"><div class="sc-tag">Automation</div><div class="sc-title">Trading Robots</div><p class="sc-body">MT4/MT5 expert advisors with full setup, backtesting results, and ongoing support.</p><div class="sc-price">R600 <span>Lifetime</span></div></div>
+        <div class="sc"><div class="sc-tag">Strategy</div><div class="sc-title">Strategy Packages</div><p class="sc-body">Three tiers — Starter, Advanced, and Premium — covering beginner to institutional-level strategies.</p><div class="sc-price">R500 – R1500</div></div>
+        <div class="sc"><div class="sc-tag">Education</div><div class="sc-title">Forex Education</div><p class="sc-body">Full trading curriculum from basics to advanced concepts. Videos, PDFs, and live lessons.</p><div class="sc-price">Included</div></div>
+        <div class="sc"><div class="sc-tag">Fashion</div><div class="sc-title">Forex Clothing</div><p class="sc-body">Exclusive FXPLUG streetwear — oversized tees, hoodies, caps, and luxury trader outfits.</p><div class="sc-price">R150 – R550</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICE BANNER -->
+  <div style="height:440px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.2)"/>
+    <div style="position:relative;z-index:1;padding:0 4%">
+      <div class="lbl" style="justify-content:center;margin-bottom:1rem">Our Standard</div>
+      <h2 class="h2" style="font-size:clamp(2rem,5vw,4.5rem);text-align:center">Elite. Professional.<br><i>Trusted.</i></h2>
+      <div class="rule" style="margin:1.8rem auto"></div>
+      <button class="btn-g" onclick="goPage('shop')" style="margin:0 auto">Start Your Journey</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════════ -->
+<div class="pg" id="pg-contact">
+
+  <section style="background:var(--black2);padding-top:0">
+    <div style="height:35vh;position:relative;overflow:hidden;display:flex;align-items:flex-end">
+      <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.25)"/>
+      <div style="position:relative;z-index:1;padding:2.5rem 4%">
+        <div class="lbl">Get In Touch</div>
+        <h1 class="h1" style="font-size:clamp(2.5rem,5vw,4.5rem)">Contact <i>FXPLUG</i></h1>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="lbl">Reach Us</div>
+        <h2 class="h2" style="font-size:1.8rem;margin-bottom:2.5rem">We'd Love<br><i>To Hear From You</i></h2>
+        <div class="ci">
+          <div class="ci-lbl">Phone & WhatsApp</div>
+          <div class="ci-val"><a href="tel:+26659551512">+266 59551512</a></div>
+        </div>
+        <div class="ci">
+          <div class="ci-lbl">Email Address</div>
+          <div class="ci-val" style="font-size:.9rem"><a href="mailto:tselisonchanyana53@gmail.com">tselisonchanyana53@gmail.com</a></div>
+        </div>
+        <div class="ci">
+          <div class="ci-lbl">Location</div>
+          <div class="ci-val">Maseru, Lesotho<br><span style="font-family:'Inter',sans-serif;font-size:.8rem;color:var(--muted)">Southern Africa</span></div>
+        </div>
+        <div class="ci">
+          <div class="ci-lbl">Support Hours</div>
+          <div class="ci-val">24 / 7 — Always On</div>
+        </div>
+        <div class="social-row">
+          <div class="soc-ic" onclick="window.open('https://wa.me/26659551512','_blank')" title="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.528 5.845L0 24l6.335-1.509A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.575-.497-5.063-1.363l-.362-.215-3.762.896.924-3.668-.236-.377A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </div>
+          <div class="soc-ic" title="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </div>
+          <div class="soc-ic" title="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="soc-ic" title="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+          </div>
+        </div>
+        <button class="btn-g" style="margin-top:2rem;width:100%;justify-content:center" onclick="window.open('https://wa.me/26659551512','_blank')">Chat on WhatsApp</button>
+      </div>
+
+      <div class="contact-right">
+        <div class="lbl">Send a Message</div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:2rem">We'll Respond<br><i>Within 24 Hours</i></h3>
+        <div class="form-group"><label class="form-lbl">Full Name</label><input class="form-input" type="text" placeholder="Your full name"/></div>
+        <div class="form-group"><label class="form-lbl">Email Address</label><input class="form-input" type="email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label class="form-lbl">Phone / WhatsApp</label><input class="form-input" type="tel" placeholder="+266 ..."/></div>
+        <div class="form-group"><label class="form-lbl">I'm Interested In</label>
+          <select class="form-input">
+            <option value="">Choose a service...</option>
+            <option>Daily Forex Signals</option>
+            <option>1-on-1 Mentorship</option>
+            <option>PC Trading Robot</option>
+            <option>Strategy Package</option>
+            <option>Forex Education</option>
+            <option>Forex Clothing</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-lbl">Message</label><textarea class="form-input" placeholder="Tell us about yourself and how we can help..."></textarea></div>
+        <button class="btn-g" style="width:100%;justify-content:center;padding:15px" onclick="submitForm()">Send Message</button>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57045.07825462085!2d27.4560305!3d-29.3187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e8a92c3c9f65745%3A0x6c4b0d3b5c5e8e7f!2sMaseru%2C%20Lesotho!5e0!3m2!1sen!2sus!4v1700000000" allowfullscreen loading="lazy"></iframe>
+      <div class="map-pin-overlay">
+        <div class="map-pin-icon"><svg viewBox="0 0 24 36" fill="none"><path d="M12 0C5.373 0 0 5.373 0 12c0 9 12 24 12 24S24 21 24 12C24 5.373 18.627 0 12 0z" fill="#B8962E"/><circle cx="12" cy="12" r="5" fill="white"/></svg></div>
+        <div class="map-label">FXPLUG — Maseru, Lesotho</div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SHOP
+════════════════════════════════════════════════ -->
+<div class="pg" id="pg-shop">
+
+  <div class="shop-hero-wrap">
+    <img src="https://images.unsplash.com/photo-1640340434855-6084b1f4901c?w=1920&q=80" alt="Trading setup"/>
+    <div class="shop-hero-content">
+      <div class="lbl">Exclusive Products</div>
+      <h1 class="h1">The FXPLUG<br><i>Shop</i></h1>
+    </div>
+  </div>
+
+  <section style="background:var(--black);padding:60px 0 100px">
+    <div class="wrap">
+      <div class="shop-tabs">
+        <button class="stab on" onclick="switchTab('services',this)">Forex Services</button>
+        <button class="stab" onclick="switchTab('clothing',this)">Clothing & Fashion</button>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="spanel on" id="sp-services">
+        <div class="shop-grid">
+
+          <div class="shop-c">
+            <div class="shop-c-img"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&q=80" alt="Signals"/><span class="shop-c-badge">Bestseller</span><span class="win-rate">97% Win Rate</span></div>
+            <div class="shop-c-info"><div class="shop-c-title">Daily Forex Signals</div><p class="shop-c-desc">Accurate daily trade signals with full analysis. Entry, stop-loss, and take-profit levels. Delivered to your WhatsApp every trading morning.</p><ul style="font-size:.78rem;color:var(--muted);padding-left:1.1rem;margin-bottom:1rem;line-height:1.9"><li>Documented 97% win rate</li><li>EUR/USD, GBP/USD, XAU/USD & more</li><li>Lifetime access — pay once</li><li>WhatsApp delivery</li></ul><div class="shop-c-foot"><div class="shop-c-price">R150 <sub>lifetime</sub></div><button class="btn-buy-sm" onclick="openModal('Daily Forex Signals — R150 Lifetime')">Buy Now</button></div></div>
+          </div>
+
+          <div class="shop-c">
+            <div class="shop-c-img"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=700&q=80" alt="Robot"/><span class="shop-c-badge">Popular</span></div>
+            <div class="shop-c-info"><div class="shop-c-title">PC Trading Robot (EA)</div><p class="shop-c-desc">Automated expert advisor for MT4/MT5. Trades 24/5 using institutional strategies with built-in risk management. Set and forget.</p><ul style="font-size:.78rem;color:var(--muted);padding-left:1.1rem;margin-bottom:1rem;line-height:1.9"><li>Compatible with all MT4/MT5 brokers</li><li>Full setup assistance included</li><li>Backtested with verified results</li><li>Lifetime license</li></ul><div class="shop-c-foot"><div class="shop-c-price">R600 <sub>lifetime</sub></div><button class="btn-buy-sm" onclick="openModal('PC Trading Robot (EA) — R600 Lifetime')">Buy Now</button></div></div>
+          </div>
+
+          <div class="shop-c">
+            <div class="shop-c-img"><img src="https://images.unsplash.com/photo-1611095790444-1dfa35e37b52?w=700&q=80" alt="Mentorship"/><span class="shop-c-badge" style="background:var(--dark);color:var(--gold2);border:1px solid var(--gold2)">Premium</span></div>
+            <div class="shop-c-info"><div class="shop-c-title">1-on-1 Mentorship</div><p class="shop-c-desc">Private coaching with MGEE. Weekly sessions covering live market analysis, trading psychology, and building a consistent edge.</p><ul style="font-size:.78rem;color:var(--muted);padding-left:1.1rem;margin-bottom:1rem;line-height:1.9"><li>Weekly sessions via WhatsApp / Video</li><li>Personalized trading plan</li><li>Community access included</li><li>Cancel any time</li></ul><div class="shop-c-foot"><div class="shop-c-price">R450 <sub>/month</sub></div><button class="btn-buy-sm" onclick="openModal('Forex Mentorship — R450 Per Month')">Enrol</button></div></div>
+          </div>
+
+          <div class="shop-c">
+            <div class="shop-c-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80" alt="Strategy Starter"/></div>
+            <div class="shop-c-info"><div class="shop-c-title">Strategy Package — Starter</div><p class="shop-c-desc">Essential strategies for consistent profits: price action, trend analysis, key entry and exit frameworks for beginners to intermediates.</p><ul style="font-size:.78rem;color:var(--muted);padding-left:1.1rem;margin-bottom:1rem;line-height:1.9"><li>5 proven core strategies</li><li>PDF & video material</li><li>Beginner-friendly</li></ul><div class="shop-c-foot"><div class="shop-c-price">R500</div><button class="btn-buy-sm" onclick="openModal('Strategy Package Starter — R500')">Buy Now</button></div></div>
+          </div>
+         <div class="shop-c">
+            <div class="shop-c-img"><img src="https://images.unsplash.com/photo-1605792657660-596af9009e82?w=700&q=80" alt="Strategy Advanced"/><span class="shop-c-badge nb">Best Value</span></div>
+            <div class="shop-c-info"><div class="shop-c-title">Strategy Package — Advanced</div><p class="shop-c-desc">Institutional-level trading concepts: Smart Money Concepts (SMC), order blocks, liquidity sweeps, and multi-timeframe confluence.</p><ul style="font-size:.78rem;color:var(--muted);padding-left:1.1rem;margin-bottom:1rem;line-height:1.9"><li>10+ advanced strategies</li><li>Smart Money Concepts included</li><li>Intermediate to advanced level</li></ul><div class="shop-c-foot"><div class="shop-c-price">R750</div><button class="btn-buy-sm" onclick="openModal('Strategy Package Advanced — R750')">Buy Now</button></div></div>
+          </div>
+
+          <div class="shop-c">
+            <div class="shop-c-img"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80" alt="Strategy Premium"/><span class="shop-c-badge" style="background:#222;color:var(--gold2);border:1px solid var(--gold)">Elite Package</span></div>
+            <div class="shop-c-info"><div class="shop-c-title">Strategy Package — Premium</div><p class="shop-c-desc">The complete FXPLUG system. Everything needed to trade professionally — 20+ strategies, full course, bonus signals month, and priority support.</p><ul style="font-size:.78rem;color:var(--muted);padding-left:1.1rem;margin-bottom:1rem;line-height:1.9"><li>20+ strategies + full curriculum</li><li>1 month free signals (bonus)</li><li>Lifetime community access</li><li>Priority support from MGEE</li></ul><div class="shop-c-foot"><div class="shop-c-price">R1500</div><button class="btn-buy-sm" onclick="openModal('Premium Strategy Package — R1500')">Buy Now</button></div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CLOTHING -->
+      <div class="spanel" id="sp-clothing">
+        <div class="shop-grid">
+
+          <div class="shop-c">
+            <div class="shop-c-img"><img src="tee.jpeg" alt="Oversized Tee"/><span class="shop-c-badge nb">New Drop</span></div>
+            <div class="shop-c-info"><div class="shop-c-title">FXPLUG Oversized Tee</div><p class="shop-c-desc">Premium heavyweight 300GSM cotton oversized fit. Embroidered FXPLUG logo on chest. Available in Black, White, and Desert Gold.</p><div class="shop-c-foot"><div class="shop-c-price">R350</div><button class="btn-buy-sm" onclick="openModal('FXPLUG Oversized Tee — R350')">Buy Now</button></div></div>
+          </div>
+
+          <div class="shop-c">
+            <div class="shop-c-img"><img src="hoodie.jpeg" alt="Hoodie"/><span class="shop-c-badge">Popular</span></div>
+            <div class="shop-c-info"><div class="shop-c-title">FXPLUG Streetwear Hoodie</div><p class="shop-c-desc">Luxury heavyweight fleece hoodie. FXPLUG bold-printed across the back. Kangaroo pocket. Unisex fit. Black with gold print.</p><div class="shop-c-foot"><div class="shop-c-price">R450</div><button class="btn-buy-sm" onclick="openModal('FXPLUG Streetwear Hoodie — R450')">Buy Now</button></div></div>
+          </div>
+
+          <div class="shop-c">
+            <div class="shop-c-img"><img src="cap.jpeg" alt="Cap"/></div>
+            <div class="shop-c-info"><div class="shop-c-title">FXPLUG Signature Cap</div><p class="shop-c-desc">Structured 6-panel snapback. Gold embroidered FXPLUG logo on front. Black body, gold underbrim. One size fits all.</p><div class="shop-c-foot"><div class="shop-c-price">R150</div><button class="btn-buy-sm" onclick="openModal('FXPLUG Signature Cap — R150')">Buy Now</button></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMUNITY CTA in shop -->
+      <div style="margin-top:5rem;border:1px solid var(--line);padding:3.5rem;text-align:center;background:var(--dark)">
+        <div class="lbl" style="justify-content:center;margin-bottom:1rem">Free</div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);color:var(--white);margin-bottom:.75rem">Join Our <i>WhatsApp Community</i></h3>
+        <div class="rule" style="margin:1.25rem auto"></div>
+        <p class="body-t" style="max-width:480px;margin:0 auto 2rem">1000+ traders sharing live signals, strategies, and wins every day. Join for free — one message is all it takes.</p>
+        <button class="btn-g" onclick="joinComm()">Join Community — It's Free</button>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand-logo">FX<em>PLUG</em></div>
+      <p class="ft-brand-desc">Your Plug To Financial Freedom. Premium forex services, mentorship, trading robots, education, and exclusive fashion — founded in Lesotho, serving the world.</p>
+      <div class="social-row" style="margin-top:1.5rem">
+        <div class="soc-ic" onclick="window.open('https://wa.me/26659551512','_blank')"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.528 5.845L0 24l6.335-1.509A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.575-.497-5.063-1.363l-.362-.215-3.762.896.924-3.668-.236-.377A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></div>
+        <div class="soc-ic"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+        <div class="soc-ic"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+      </div>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-title">Navigate</div>
+      <ul>
+        <li><a href="#" onclick="goPage('home')">Home</a></li>
+        <li><a href="#" onclick="goPage('about')">About</a></li>
+        <li><a href="#" onclick="goPage('shop')">Shop</a></li>
+        <li><a href="#" onclick="goPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-title">Services</div>
+      <ul>
+        <li><a href="#" onclick="goPage('shop')">Forex Signals</a></li>
+        <li><a href="#" onclick="goPage('shop')">Trading Robots</a></li>
+        <li><a href="#" onclick="goPage('shop')">Mentorship</a></li>
+        <li><a href="#" onclick="goPage('shop')">Strategy Packages</a></li>
+        <li><a href="#" onclick="goPage('shop')">Forex Fashion</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-title">Contact</div>
+      <ul>
+        <li><a href="tel:+26659551512">+266 59551512</a></li>
+        <li><a href="mailto:tselisonchanyana53@gmail.com" style="font-size:.75rem">tselisonchanyana53@gmail.com</a></li>
+        <li><a href="#">Maseru, Lesotho</a></li>
+        <li><a href="#" onclick="joinComm()">WhatsApp Community</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-copy">FXPLUG © 2026  Developed & Founded by MGEE <em><b>   WEB CREATED BY HASHTECH CALL+26663088465<b/>
+</em></div>
+    <div class="ft-legal">Maseru, Lesotho · Africa · The World</div>
+  </div>
+</footer>
+
+<script>
+// ── LOADER ──
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('ld').classList.add('out');
+    runCounters();
+    initChart();
+    initTicker();
+    animLivePrices();
+  },2600);
+});
+
+// ── PAGES ──
+function goPage(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  document.querySelectorAll('.n-links a').forEach(a=>a.classList.remove('on'));
+  const el=document.getElementById('nl-'+name);
+  if(el) el.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  return false;
+}
+
+// ── TICKER ──
+function initTicker(){
+  const pairs=[
+    {s:'EUR/USD',p:'1.08742',c:'+0.21%',u:true},
+    {s:'GBP/USD',p:'1.27135',c:'+0.34%',u:true},
+    {s:'USD/JPY',p:'149.823',c:'-0.18%',u:false},
+    {s:'XAU/USD',p:'2342.50',c:'+0.52%',u:true},
+    {s:'USD/ZAR',p:'18.642',c:'-0.09%',u:false},
+    {s:'GBP/JPY',p:'190.450',c:'+0.41%',u:true},
+    {s:'EUR/GBP',p:'0.8552',c:'-0.05%',u:false},
+    {s:'USD/CHF',p:'0.9012',c:'+0.11%',u:true},
+    {s:'NZD/USD',p:'0.6021',c:'+0.18%',u:true},
+    {s:'AUD/USD',p:'0.6531',c:'+0.28%',u:true},
+  ];
+  const t=document.getElementById('ticker');
+  let h='';
+  for(let i=0;i<2;i++) pairs.forEach(p=>{
+    h+=`<div class="t-item"><strong>${p.s}</strong><span>${p.p}</span><span class="${p.u?'up':'dn'}">${p.c}</span></div>`;
+  });
+  t.innerHTML=h;
+}
+
+// ── CHART ──
+function initChart(){
+  const cv=document.getElementById('hcChart');
+  if(!cv)return;
+  const dpr=window.devicePixelRatio||1;
+  cv.width=340*dpr;cv.height=80*dpr;
+  const ctx=cv.getContext('2d');
+  ctx.scale(dpr,dpr);
+  let data=Array.from({length:50},(_,i)=>1.085+i*.000015+(Math.random()-.5)*.0006);
+  function draw(){
+    const W=340,H=80;
+    ctx.clearRect(0,0,W,H);
+    const lo=Math.min(...data)-.0002,hi=Math.max(...data)+.0002;
+    const y=v=>H-((v-lo)/(hi-lo))*(H-8)-4;
+    // grid
+    ctx.beginPath();
+    for(let i=0;i<4;i++){ctx.moveTo(0,i*(H/3));ctx.lineTo(W,i*(H/3));}
+    ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;ctx.stroke();
+    // fill
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'rgba(0,194,122,.18)');g.addColorStop(1,'rgba(0,194,122,0)');
+    ctx.beginPath();
+    data.forEach((v,i)=>i===0?ctx.moveTo(i*(W/(data.length-1)),y(v)):ctx.lineTo(i*(W/(data.length-1)),y(v)));
+    ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+    ctx.fillStyle=g;ctx.fill();
+    // line
+    ctx.beginPath();
+    data.forEach((v,i)=>i===0?ctx.moveTo(i*(W/(data.length-1)),y(v)):ctx.lineTo(i*(W/(data.length-1)),y(v)));
+    ctx.strokeStyle='#00C27A';ctx.lineWidth=1.5;ctx.lineJoin='round';ctx.stroke();
+    // dot
+    const lx=(data.length-1)*(W/(data.length-1)),ly=y(data[data.length-1]);
+    ctx.beginPath();ctx.arc(lx,ly,3.5,0,Math.PI*2);ctx.fillStyle='#00FF95';ctx.fill();
+    ctx.beginPath();ctx.arc(lx,ly,7,0,Math.PI*2);ctx.fillStyle='rgba(0,255,149,.15)';ctx.fill();
+  }
+  draw();
+  setInterval(()=>{data.shift();data.push(data[data.length-1]+(Math.random()-.48)*.0006);draw();},900);
+}
+
+// ── LIVE PRICES ──
+function animLivePrices(){
+  let base=1.08742;
+  setInterval(()=>{
+    base+=(Math.random()-.5)*.00015;
+    const p=document.getElementById('hc-price');
+    const b=document.getElementById('hc-buy');
+    const s=document.getElementById('hc-sell');
+    if(p) p.textContent=base.toFixed(5);
+    if(b) b.textContent=(base+.00012).toFixed(5);
+    if(s) s.textContent=(base-.00014).toFixed(5);
+  },1300);
+}
+
+// ── COUNTERS ──
+function runCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const t=+el.dataset.target,sf=el.dataset.suffix||'';
+    let n=0;
+    const step=t/55;
+    const iv=setInterval(()=>{n=Math.min(n+step,t);el.textContent=Math.floor(n)+sf;if(n>=t)clearInterval(iv);},28);
+  });
+}
+
+// ── FAQ ──
+function toggleFaq(btn){
+  const it=btn.parentElement,ans=it.querySelector('.fq-a'),open=it.classList.contains('open');
+  document.querySelectorAll('.fq.open').forEach(i=>{i.classList.remove('open');i.querySelector('.fq-a').style.maxHeight='0';});
+  if(!open){it.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';}
+}
+
+// ── SHOP TABS ──
+function switchTab(name,btn){
+  document.querySelectorAll('.spanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sp-'+name).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ── MODAL ──
+function openModal(prod){
+  document.getElementById('modal-prod').textContent=prod;
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('on');
+  document.body.style.overflow='';
+}
+function modalOutside(e){if(e.target===document.getElementById('modal'))closeModal();}
+function payMpesa(){window.location.href='tel:*200%23';}
+function payBankWA(bank){
+  const prod=document.getElementById('modal-prod').textContent;
+  const msg=`Hello FXPLUG, I would like to purchase: ${prod}. I am paying via ${bank}. Please send banking details.`;
+  window.open(`https://wa.me/26659551512?text=${encodeURIComponent(msg)}`,'_blank');
+  closeModal();
+}
+
+// ── COMMUNITY ──
+function joinComm(){window.open('https://wa.me/26659551512?text=Hello%20FXPLUG%2C%20please%20add%20me%20to%20the%20community%20group.','_blank');}
+
+// ── FORM ──
+function submitForm(){alert('Message received. Our team will respond within 24 hours via WhatsApp or email.\n\nThank you for choosing FXPLUG.');}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.background=window.scrollY>30?'rgba(8,8,12,.95)':'rgba(8,8,12,.82)';
+});
+</script>
+</body>
+</html>
